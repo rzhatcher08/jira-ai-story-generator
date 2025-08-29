@@ -1,0 +1,23 @@
+{
+  "name": "ai-story-generator",
+  "version": "1.0.0",
+  "description": "Generate user stories from Epic descriptions using AI",
+  "main": "src/resolver.js",
+  "scripts": {
+    "build": "forge build",
+    "deploy": "forge deploy",
+    "tunnel": "forge tunnel"
+  },
+  "dependencies": {
+    "@forge/api": "^2.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.16",
+    "@forge/bridge": "^1.0.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "^12.3.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

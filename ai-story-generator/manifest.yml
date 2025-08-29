@@ -1,0 +1,35 @@
+modules:
+  jira:issuePanel:
+    - key: ai-story-generator
+      title: AI Story Generator
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel.svg
+      render: native
+      resource: ui-entry
+      resolver:
+        function: resolver
+      displayConditions:
+        issueType:
+          - Epic
+
+  function:
+    - key: resolver
+      handler: resolver.handler
+
+resources:
+  - key: ui-entry
+    path: src/frontend/index.jsx
+
+app:
+  id: ari:cloud:ecosystem::app/eb681e64-fbc4-488d-8d1e-a6d4aa1954f7
+  runtime:
+    name: nodejs20.x
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - https://api.groq.com
